@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The count at one is zero and its summand is negative one. At four the repeated factor two is counted twice and the summand is positive one.",
+      "clause": "alternating-summand",
+      "conclusion": "The Lean exponent adds the count and the paper exponent subtracts it. Their difference is twice the count, so they give the same integer sign.",
+      "definitions": "ArithmeticFunction.cardFactors counts prime factors with multiplicity. At four the count is two, as required by Sun’s definition of capital omega.",
+      "dependencies": "The correspondence uses the Mathlib definition of the prime factor count and the dependence of powers of negative one on exponent parity.",
+      "hypotheses": "The summand only uses the positive integer indices admitted by the interval in the frozen declaration.",
+      "nonvacuity": "The interval at the first allowed cutoff includes both one and the nonsquarefree index four, so both conventions affect actual terms.",
+      "quantifiers": "The summand is defined at each positive integer index of the finite sum, including nonsquarefree indices.",
+      "scope_and_credit": "Sun defines the prime factor convention on pages one and two and uses the alternating sign in Equation One dot Two One on page seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integer cutoff the last index is included. A cutoff strictly between successive integers has the same summation indices as its lower integer.",
+      "clause": "inclusive-integer-summation",
+      "conclusion": "The interval gives exactly the indices used in the paper, and the zero prime factor count at one makes its first term negative one.",
+      "definitions": "The Lean closed natural interval starts at one and ends at the natural floor of the real cutoff. On the admitted domain this floor is the usual integer floor.",
+      "dependencies": "The representation uses the Mathlib natural floor and closed interval constructors together with the standard finite integer sum.",
+      "hypotheses": "Every admitted cutoff is at least five, so its natural floor is at least five and the entire range from one is present.",
+      "nonvacuity": "The index set at the cutoff five has five terms, and the integer sum over those five terms equals one.",
+      "quantifiers": "For each real cutoff in the conjecture, the paper sums over all positive integer indices at or below that cutoff.",
+      "scope_and_credit": "Sun writes the sum over indices up to the cutoff. The manuscript makes the inclusive floor convention and the count at one explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypothesis includes five, where the sum is one. At four the sum is zero and that cutoff falls outside the stated domain.",
+      "clause": "strict-positivity-from-five",
+      "conclusion": "The strict comparison of zero with the integer sum is exactly the strict positivity in Equation One dot Two One.",
+      "definitions": "The frozen target expands the alternating Liouville sum as a finite sum of integer signs and compares its integer value with zero.",
+      "dependencies": "The target requires the real cutoff order and the integer order on sums. The consequence for the Riemann hypothesis is a separate theorem of Sun.",
+      "hypotheses": "The inclusive inequality five less than or equal to the cutoff is the sole antecedent of the proposition.",
+      "nonvacuity": "Five and cutoffs strictly between five and six all satisfy the antecedent and give the same positive sum.",
+      "quantifiers": "The universal real binder ranges over every real cutoff, with one implication imposing the lower threshold of five.",
+      "scope_and_credit": "Sun independently states this first assertion in part one before the square root bounds, and reports finite verification in Remark One dot Five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f849367ab00acbd22d2bbc40d1ee6cad83c37b7fc9826584104b9dd6d70d4439",
+  "repository": "lean4human/L4H-20261212-030851-6BF3-AlternatingLiouvilleSumsArePositiveFromFive",
+  "reviewer_operation": "site-review-YOPXosjnI5F574c2dV5_plYdPmJWJ_ZQ59sASh4UcjU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete first assertion in part one of Hypothesis One dot One is the strict positivity of the specified sum at every cutoff at least five. The three anchors cover the summand and its prime factor convention, the inclusive index interval, and the entire quantified strict inequality. The following parity-count sentence is an equivalent restatement. The two square root bounds introduced afterward and the reciprocal weighted part are separate assertions. Sun’s Theorem One dot Five uses the positivity assertion as a premise for the Riemann hypothesis.",
+  "source_digest": "4de6c69a45dcc4e216eec7f107fc87d4140212978ef4fcb5655e1171839db6aa",
+  "target_id": "proposition"
+}

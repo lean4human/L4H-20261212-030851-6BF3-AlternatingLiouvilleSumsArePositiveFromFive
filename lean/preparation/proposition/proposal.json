@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity. Define\n$$\nS(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}.\n$$",
+      "id": "alternating-summand",
+      "lean_fragment": "(fun n => (-1 : ℤ) ^ (n + ArithmeticFunction.cardFactors n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The summation index ranges over the integers from $1$ through $\\lfloor x\\rfloor$, both inclusive. In particular, $\\Omega(1)=0$.",
+      "id": "inclusive-integer-summation",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))\n      (fun n => (-1 : ℤ) ^ (n + ArithmeticFunction.cardFactors n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that $S(x)>0$ for every real $x\\ge 5$.",
+      "id": "strict-positivity-from-five",
+      "lean_fragment": "∀ x : ℝ, (5 : ℝ) ≤ x →\n    0 < Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))\n      (fun n => (-1 : ℤ) ^ (n + ArithmeticFunction.cardFactors n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b2dd2803b8aff5a382ff4bbc832e65f34befdc3e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement encodes the sum as an integer sum over positive integers through the floor of the cutoff. It preserves prime factor multiplicity, the parity of the original exponent and the strict inequality at every real cutoff in the stated range.",
+      "credit": "Zhi-Wei Sun posed the conjecture, reported finite verification through one hundred billion, and proved the implication from this conjecture to the Riemann hypothesis in the second part of Theorem One dot Five.",
+      "motivation": "The question asks whether terms of value positive one always form a strict majority in the alternating Liouville sum at every real cutoff from five onward. Sun proved that this positivity would imply the Riemann hypothesis.",
+      "statement": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity. Define\n$$\nS(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}.\n$$\nProve or disprove that $S(x)>0$ for every real $x\\ge 5$.",
+      "title": "Sun’s conjecture on strict positivity of alternating Liouville sums"
+    },
+    "zh": {
+      "contribution": "形式化将实数截点下取整，并对从一到该整数的所有正整数求整数值有限和。它保留素因子的重数、原指数的奇偶性和原文的严格正性。",
+      "credit": "孙智伟提出了这一猜想，报告了达到一千亿的有限核验，并在定理一点五第二部分证明了该猜想蕴含黎曼猜想。",
+      "motivation": "这道题询问从五起的每个实数截点处，刘维尔函数交错和中取正一的项是否始终严格多于取负一的项。孙智伟证明了这一严格正性蕴含黎曼猜想。",
+      "statement": "对每个正整数 $n$，令 $\\Omega(n)$ 表示 $n$ 的素因子个数，计入重数。定义\n$$\nS(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}.\n$$\n证明或否证对每个实数 $x\\ge 5$ 都有 $S(x)>0$。",
+      "title": "孙智伟关于刘维尔函数交错和严格为正的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-030851-6BF3-AlternatingLiouvilleSumsArePositiveFromFive",
+  "review_scope": {
+    "boundary_cases": "The cutoff five is included and the finite sum there is one. The cutoff four is outside the hypothesis and has sum zero. The index one is included at every admitted cutoff and contributes negative one because its prime factor count is zero.",
+    "correspondence": {
+      "conclusion": "The alternating Liouville sum is strictly greater than zero for every cutoff in the stated domain.",
+      "correspondence": "Adding the prime factor count in the Lean exponent gives the same parity as subtracting it in the paper because the exponents differ by twice the count. The natural integer interval implements the paper’s index range for every admitted real cutoff.",
+      "definitions": "The summand is the integer power of negative one determined by the difference between the positive index and its number of prime factors counted with multiplicity. The finite sum includes all positive indices through the floor of the real cutoff.",
+      "hypotheses": "The only condition on the real cutoff is that it is at least five, including equality.",
+      "reviewer": "site-review-YOPXosjnI5F574c2dV5_plYdPmJWJ_ZQ59sASh4UcjU",
+      "scope": "This entry covers the independently stated positivity assertion at Equation One dot Two One. The two square root inequalities and the reciprocal weighted sum assertions have their own statements on the same page.",
+      "source_statement": "Page seven of the thirteenth arXiv version of On a Pair of Zeta Functions, the first assertion of Hypothesis One dot One part one, at Equation One dot Two One."
+    },
+    "dependencies": "The Lean target uses Mathlib for real numbers, natural floors, prime factor counts and finite sums. The paper’s implication to the Riemann hypothesis is mathematical context for the conjecture.",
+    "domains": "Cutoffs are real, summation indices and prime factor counts are natural, and the resulting sum is integer valued. The integer comparison agrees with the sign comparison in the paper.",
+    "nonvacuity": "Both five and real cutoffs strictly between five and six satisfy the hypothesis and give the same sum over the first five positive integers. Each admitted cutoff has an interval with at least those five terms.",
+    "preparer": "site-publication-b2dd2803b8aff5a382ff4bbc832e65f34befdc3e",
+    "reviewer": "site-review-YOPXosjnI5F574c2dV5_plYdPmJWJ_ZQ59sASh4UcjU",
+    "source_sha256": "4de6c69a45dcc4e216eec7f107fc87d4140212978ef4fcb5655e1171839db6aa",
+    "target_digest": "fb26986a3608fbfaca0d86cce3a4311af4ca9d834907609c226cb4491a6982e2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page seven, Hypothesis One dot One, part one, first assertion, displayed as Equation One dot Two One.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed this conjecture and reported finite verification through one hundred billion. He proved that the full strict positivity assertion implies the Riemann hypothesis.",
+    "revision": "b2dd2803b8aff5a382ff4bbc832e65f34befdc3e",
+    "sha256": "4de6c69a45dcc4e216eec7f107fc87d4140212978ef4fcb5655e1171839db6aa"
+  },
+  "source_digest": "4de6c69a45dcc4e216eec7f107fc87d4140212978ef4fcb5655e1171839db6aa",
+  "sources": {
+    "README.md": {
+      "sha256": "4de6c69a45dcc4e216eec7f107fc87d4140212978ef4fcb5655e1171839db6aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- First assertion of Sun's Hypothesis 1.1. The exponent uses the parity of the original integer difference. -/\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (5 : ℝ) ≤ x →\n    0 < Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))\n      (fun n => (-1 : ℤ) ^ (n + ArithmeticFunction.cardFactors n))\n",
+    "state": "preparing",
+    "target_digest": "fb26986a3608fbfaca0d86cce3a4311af4ca9d834907609c226cb4491a6982e2"
+  },
+  "target_id": "proposition"
+}
